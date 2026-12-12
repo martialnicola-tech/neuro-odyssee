@@ -9,6 +9,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - name: Installer lftp
@@ -21,8 +22,9 @@ jobs:
         run: |
           lftp -c "
           set cmd:fail-exit yes;
+          set net:timeout 20; set net:max-retries 3; set net:reconnect-interval-base 5; set net:persist-retries 2;
           set ssl:verify-certificate no;
-          set ftp:ssl-allow true; set ftp:ssl-force false;
+          set ftp:ssl-allow true; set ftp:ssl-force false; set ftp:passive-mode on;
           open -u '$FTP_USER','$FTP_PASS' '$FTP_HOST';
           mirror --reverse --verbose --no-perms --parallel=2 \
             --exclude-glob .git/ --exclude-glob .github/ \
