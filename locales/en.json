@@ -18,7 +18,7 @@
     "media": "Media"
   },
   "hero": {
-    "badge": "Departure August 21, 2026",
+    "badge": "Arrived in Santiago · December 12, 2026",
     "title_line1": "The Neuro-",
     "title_line2": "Odyssey",
     "tagline": "Atypical brain, compensating behaviors, rebuilding, it's all connected.<br>2,200 km to prove it.",
@@ -26,7 +26,7 @@
     "cta_sponsor": "Become a Sponsor",
     "cta_don": "Support the Project",
     "scroll_hint": "Discover the project",
-    "countdown_label": " days to departure",
+    "countdown_label": " days walking",
     "cta_follow": "Follow the journey",
     "cta_give": "Support the project",
     "cta_give_km": "Sponsor a kilometre",
@@ -34,14 +34,14 @@
     "intro": "Roland Crettaz has been through addiction, collapse and rebuilding. Today he walks to show that recovery is possible, at any age, despite everything.",
     "sub": "It's a misunderstood brain, and it can rebuild itself. <b>2,200 km on foot</b>, from Switzerland to Santiago, to prove it.",
     "brand": "The Neuro-Odyssée Association",
-    "depart": "Departure on August 21, 2026"
+    "depart": "Arrived in Santiago · December 12, 2026"
   },
   "stats": {
     "km_parraines": "km sponsored",
     "sponsors": "sponsors",
     "collectes": "raised",
     "objectif": "Goal",
-    "days": "days until departure",
+    "days": "days walking",
     "km": "kilometres on foot",
     "deniv": "metres of elevation gain"
   },
@@ -135,7 +135,7 @@
     "title": "The Neuro-Odyssey in the press",
     "subtitle": "The press is covering Roland Crettaz's adventure.",
     "badge": "Le Carrefour · No. 248 · May 2026",
-    "article_title": "2200 kilometres to rewire the brain",
+    "article_title": "2430 kilometres to rewire the brain",
     "article_text": "A two-page feature on Roland Crettaz, followed by the “Ten questions” interview.",
     "read": "Read the article",
     "cta": "See all media"
@@ -689,7 +689,7 @@
   "mission": {
     "cta": "Discover the story →",
     "eyebrow": "The mission",
-    "outro": "The walk begins on August 21, 2026. The countdown starts now.",
+    "outro": "The walk is complete: 2,430 km from Saint-Maurice to Santiago, August 21 to December 12, 2026. The cause continues.",
     "p1": "Too many people living with ADHD, addiction or burnout are told they lack willpower. It's not true, and that belief is what traps them.",
     "p2": "The Neuro-Odyssée association exists to spread the word: what we take for a character flaw is often a brain trying to regulate itself. And a brain can be understood, and rebuilt.",
     "reframe": "Every sponsored kilometre turns a conviction into proof: you can get back up, and you don't move forward alone.",
