@@ -858,14 +858,33 @@ document.addEventListener('keydown', function(e) {
           + '<div style="text-align:center; color:white;"><div style="font-size:3rem; opacity:0.8;">' + icon + '</div></div></div>';
       }
 
-      // Contenu tronqué avec expand
+      // Contenu : paragraphes préservés + tronqué avec « Lire la suite »
+      var esc = function(t){ return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+      var paraStyle = 'font-size:0.92rem; color:rgba(26,35,50,0.72); line-height:1.7; margin:0 0 0.85rem;';
       var fullContent = p.content || '';
-      var isTruncated = fullContent.length > 200;
-      var excerpt = isTruncated ? fullContent.substring(0, 200) + '…' : fullContent;
-      var contentHtml = '<p class="post-excerpt" style="font-size:0.85rem; color:rgba(26,35,50,0.6); line-height:1.6; margin-bottom:0.25rem;">' + excerpt + '</p>';
+      var paras = fullContent.split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+      var toParas = function(arr){ return arr.map(function(s){ return '<p style="' + paraStyle + '">' + esc(s) + '</p>'; }).join(''); };
+      var isTruncated = fullContent.length > 220;
+      var contentHtml;
       if (isTruncated) {
-        contentHtml += '<p class="post-full" style="font-size:0.85rem; color:rgba(26,35,50,0.6); line-height:1.6; margin-bottom:0.25rem; display:none;">' + fullContent + '</p>'
-          + '<button class="post-toggle" style="font-size:0.78rem; color:var(--green-mid); background:none; border:none; cursor:pointer; padding:0; margin-bottom:0.5rem; font-weight:600;">Lire la suite</button>';
+        var excerpt = esc(fullContent.substring(0, 220).replace(/\s+\S*$/, '').trim()) + '…';
+        contentHtml = '<div class="post-excerpt"><p style="' + paraStyle + '">' + excerpt + '</p></div>'
+          + '<div class="post-full" style="display:none;">' + toParas(paras) + '</div>'
+          + '<button class="post-toggle" style="font-size:0.8rem; color:var(--green-mid); background:none; border:none; cursor:pointer; padding:0; margin-bottom:0.5rem; font-weight:600;">Lire la suite</button>';
+      } else {
+        contentHtml = toParas(paras);
+      }
+
+      // Galerie : photos / vidéos supplémentaires (au-delà de la première)
+      var galleryHtml = '';
+      if (p.images && p.images.length > 1) {
+        var thumbs = p.images.slice(1).map(function(im){
+          if (im.match(/\.(mp4|mov)$/i)) {
+            return '<video controls preload="metadata" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:0.5rem; background:#1a2332; display:block;"><source src="' + im + '" type="video/mp4"></video>';
+          }
+          return '<a href="' + im + '" target="_blank" rel="noopener" style="display:block;"><img src="' + im + '" alt="" loading="lazy" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:0.5rem; display:block;"></a>';
+        }).join('');
+        galleryHtml = '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin:0.9rem 0 0.25rem;">' + thumbs + '</div>';
       }
 
       card.innerHTML = mediaHtml
@@ -878,6 +897,7 @@ document.addEventListener('keydown', function(e) {
         + '  </div>'
         + '  <h3 style="font-family:Cormorant Garamond,Georgia,serif; font-size:1.25rem; margin-bottom:0.5rem; line-height:1.3; color:#1a2332;">' + (p.title || '') + '</h3>'
         + contentHtml
+        + galleryHtml
         + (p.url ? '<a href="' + p.url + '" target="_blank" rel="noopener" style="display:inline-block; font-size:0.78rem; color:var(--green-mid); font-weight:600; margin-bottom:0.35rem; word-break:break-all;">🔗 ' + p.url.replace(/^https?:\/\//, '') + '</a>' : '')
         + '  <div style="font-size:0.75rem; color:rgba(26,35,50,0.35); margin-top:0.5rem;">' + dateStr + '</div>'
         + '</div>';
