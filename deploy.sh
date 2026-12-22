@@ -26,7 +26,10 @@ DRY=""
 echo "→ Déploiement vers ${FTP_REMOTE_DIR} sur ${FTP_HOST} ..."
 
 lftp -u "${FTP_USER},${FTP_PASS}" "ftp://${FTP_HOST}:${FTP_PORT}" <<EOF
-set ftp:ssl-allow no
+set ftp:ssl-allow yes
+set ftp:ssl-force yes
+set ftp:ssl-protect-data yes
+set ssl:verify-certificate no
 set net:timeout 15
 set net:max-retries 3
 mirror -R --verbose ${DRY} \
